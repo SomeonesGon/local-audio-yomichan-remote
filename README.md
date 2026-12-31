@@ -269,6 +269,12 @@ http://<machine-ip-or-hostname>:5050/?term={term}&reading={reading}
 ## Troubleshooting
 These are additional instructions and tips if something doesn't work as expected.
 
+*   If you previously used the original `Local Audio Server for Yomichan` add-on, disable it first.
+    Both add-ons use the same port (5050) by default, so running both causes an
+    "Address already in use" error. This modified version declares a conflict with
+    the original add-on, but if both were already enabled you may need to disable
+    the original one manually and restart Anki.
+
 *   Ensure the local audio server is actually running.
     You can do this by visiting [http://127.0.0.1:5050](http://127.0.0.1:5050).
     If it says "Local Audio Server (version)", then the server is up and running!

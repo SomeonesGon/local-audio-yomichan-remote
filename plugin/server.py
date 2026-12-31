@@ -233,7 +233,16 @@ def run_server(port: int = PORT):
         raise ValueError("The local audio server port must be between 1 and 65535")
 
     # Else, run it in a separate thread so it doesn't block
-    httpd = http.server.ThreadingHTTPServer(("0.0.0.0", port), LocalAudioHandler)
+    try:
+        httpd = http.server.ThreadingHTTPServer(("0.0.0.0", port), LocalAudioHandler)
+    except OSError as exc:
+        print(
+            f"Local Audio Server (Remote) could not bind to port {port}: {exc}. "
+            "Is another add-on (e.g. the original 'Local Audio Server for Yomichan') "
+            "or another process already using this port? Disable the other add-on or "
+            "change 'port' in the add-on config, then restart Anki."
+        )
+        return
     server_thread = threading.Thread(target=httpd.serve_forever)
     server_thread.daemon = True
     server_thread.start()
