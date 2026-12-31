@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-plugin_name=LocalAudioDev
+plugin_name=LocalAudioYomichanRemote
 plugin_path_linux=~/.local/share/Anki2/addons21
 plugin_path_mac=~/Library/Application\ Support/Anki2/addons21
 expanded_mac_path="${plugin_path_mac/#\~/$HOME}"

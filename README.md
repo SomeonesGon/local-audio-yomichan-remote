@@ -1,16 +1,22 @@
 
-# Local Audio Server for Yomitan
+# Local Audio Server for Yomitan (Remote Access)
 
 > <sup>**Announcement**: A new audio collection was released on 2023/06/11! See how to upgrade to the new collection [here](#other) ("Updating to the new audio collection") </sup>
 
-This [Anki add-on](https://ankiweb.net/shared/info/1045800357)
+> **This is a modified version** of [yomidevs/local-audio-yomichan](https://github.com/yomidevs/local-audio-yomichan).
+> It adds **remote access** support: the server binds to `0.0.0.0` and returns audio file URLs using the host the client used to reach it,
+> so Yomitan on other devices (phone, tablet, another PC) can fetch audio from the machine running the server.
+> Repository: [SomeonesGon/local-audio-yomichan-remote](https://github.com/SomeonesGon/local-audio-yomichan-remote)
+
+This [Anki add-on](https://github.com/SomeonesGon/local-audio-yomichan-remote/releases)
 runs a local server that Yomitan fetches audio files from,
 using a database containing over 250,000 unique expressions.
 With this setup, you are able to create Anki cards nearly instantaneously,
 get word audio without a working internet connection,
 and increase the quality and coverage of word audio.
 
-Core maintainer: [**@Aquafina-water-bottle**](https://www.github.com/Aquafina-water-bottle)
+Core maintainer of this modified version: [**@SomeonesGon**](https://www.github.com/SomeonesGon)
+Original project maintainer: [**@Aquafina-water-bottle**](https://www.github.com/Aquafina-water-bottle)
 
 <sup>
 P.S. Feel free to check out <a href="https://aquafina-water-bottle.github.io/jp-mining-note/jpresources/">my other resources</a> if you're interested!
@@ -115,20 +121,27 @@ There is currently no way of using this on AnkiMobile (iOS).
     * **Windows** users can use [7zip](https://7-zip.org/download.html). Note that for the `.tar.xz` file, 7zip users must extract the resulting `tar` file as well.
     * **Linux and MacOS** users can use either the default GUI archive manager or the `tar -xf`/`unzip` command.
 
-3. [Download the add-on](https://ankiweb.net/shared/info/1045800357):
-    * Within Anki, navigate to `Tools` →  `Add-ons` →  `Get Add-ons...`
-    * Copy and paste this code: `1045800357`
+3. Install the add-on:
+
+    * **From a release (recommended):** download the latest `local-audio-yomichan-remote-*.ankiaddon` file from the
+      [Releases page](https://github.com/SomeonesGon/local-audio-yomichan-remote/releases),
+      then in Anki navigate to `Tools` → `Add-ons` → `Install from file...` and select the downloaded file.
+
+    * **From AnkiWeb:** if this modified version is published there, use `Tools` → `Add-ons` → `Get Add-ons...`
+      with the published add-on code.
+
+    * **From source:** see [Install from Source](#install-from-source).
 
         ![image](./img/addons_install.png)
 
     This add-on only works for Anki versions 2.1.50 and above.
     If you are using Anki versions 2.1.49 or below, I highly recommend updating.
     If you can't do this for whatever reason, the legacy instructions and add-on can be found
-    [here](https://github.com/yomidevs/local-audio-yomichan/tree/old).
+    [here](https://github.com/SomeonesGon/local-audio-yomichan-remote/tree/old).
 
 4. Move the downloaded audio files to the correct place.
     * Within the same Add-ons window, select the add-on (`Local Audio Server for Yomichan`).
-    * Click `View files` to the right. Your file explorer should now be under `Anki2/addons21/1045800357`.
+    * Click `View files` to the right. Your file explorer should now be under `Anki2/addons21/LocalAudioYomichanRemote`.
 
         ![image](./img/view_files.png)
 
@@ -136,7 +149,7 @@ There is currently no way of using this on AnkiMobile (iOS).
 
         <details> <summary>Expected file structure for Japanese audio <i>(click here)</i></summary>
 
-            1045800357
+            LocalAudioYomichanRemote
             ├── db_utils.py
             ├── server.py
             ├── ...
@@ -173,7 +186,7 @@ There is currently no way of using this on AnkiMobile (iOS).
 
         <details> <summary>Example file structure for other languages' audio <i>(click here)</i></summary>
 
-            1045800357
+            LocalAudioYomichanRemote
             ├── __init__.py
             ├── __pycache__
             │   ├── ...
@@ -283,7 +296,7 @@ These are additional instructions and tips if something doesn't work as expected
     * Start again from step 3.
 
 *   If nothing else works, you have questions, etc., feel free to ask in [discord](https://discord.gg/eCKjNuXW)
-    or [submit an issue](https://github.com/yomidevs/local-audio-yomichan/issues).
+    or [submit an issue](https://github.com/SomeonesGon/local-audio-yomichan-remote/issues).
 
 ## Configuring sources
 
@@ -338,12 +351,12 @@ On top of changing the priority of sources and removing sources, you can do the 
 ### Config Setup
 
 1. Within the same Add-ons window, select the add-on (`Local Audio Server for Yomichan`).
-1. Click `View files` to the right. Your file explorer should now be under `Anki2/addons21/1045800357`.
+1. Click `View files` to the right. Your file explorer should now be under `Anki2/addons21/LocalAudioYomichanRemote`.
 1. Copy `default_config.json` into `user_files`, and rename it as `config.json`.
 
     <details> <summary>Expected file structure <i>(click here)</i></summary>
 
-        1045800357
+        LocalAudioYomichanRemote
         ├── db_utils.py
         ├── server.py
         ├── default_config.json
@@ -372,14 +385,14 @@ On top of changing the priority of sources and removing sources, you can do the 
 ## Running without Anki
 If you wish to run the server without Anki, do the following:
 ```bash
-git clone https://github.com/yomidevs/local-audio-yomichan.git
+git clone https://github.com/SomeonesGon/local-audio-yomichan-remote.git
 cd local-audio-yomichan
 
 # You must fill `plugin/user_files` with the audio files, like with step 3 of the main instructions.
 # You can run one of the following OS-specific commands:
-mklink /d %LOCALAPPDATA%/local-audio-yomichan %APPDATA%/Anki2/addons21/1045800357/user_files # Windows (requires elavated priviledges)
-ln -s ~/.local/share/Anki2/addons21/1045800357/user_files ~/.local/share/local-audio-yomichan # Linux
-ln -s ~/Library/Application\ Support/Anki2/addons21/1045800357/user_files ~/Library/Application\ Support/local-audio-yomichan # MacOS
+mklink /d %LOCALAPPDATA%/local-audio-yomichan %APPDATA%/Anki2/addons21/LocalAudioYomichanRemote/user_files # Windows (requires elavated priviledges)
+ln -s ~/.local/share/Anki2/addons21/LocalAudioYomichanRemote/user_files ~/.local/share/local-audio-yomichan # Linux
+ln -s ~/Library/Application\ Support/Anki2/addons21/LocalAudioYomichanRemote/user_files ~/Library/Application\ Support/local-audio-yomichan # MacOS
 
 # After filling in `plugin/user_files` with the audio files, you can now run the server.
 # Ensure you have python 3.9 or above.
@@ -392,10 +405,31 @@ WO_ANKI=1 python3 run_server.py
 
 - Linux and MacOS users can run:
     ```bash
-    git clone https://github.com/yomidevs/local-audio-yomichan.git
-    cd local-audio-yomichan
+    git clone https://github.com/SomeonesGon/local-audio-yomichan-remote.git
+    cd local-audio-yomichan-remote
     ./link.sh
     ```
+
+## Building and publishing
+
+This repository includes GitHub Actions that build the `.ankiaddon` file and publish it as a release.
+The produced archive follows the [Anki add-on sharing](https://docs.ankiweb.net/addons/sharing) rules:
+files are at the archive root, `manifest.json` is included, and `__pycache__` folders are excluded.
+
+- On every push or pull request, the `Build` workflow compiles `dist/localaudio.ankiaddon` and uploads it as an artifact.
+- On a pushed tag like `v1.7.1` (or a manual `Release` workflow run with a version), the `Release` workflow:
+    1. Bumps `plugin/version.txt` and the `human_version`/`mod` fields in `plugin/manifest.json`.
+    2. Builds the add-on.
+    3. Creates (or updates) a GitHub release with the `.ankiaddon` attached, so users can download and import it.
+    4. Optionally uploads the add-on to AnkiWeb when the `ANKIWEB_USERNAME`/`ANKIWEB_PASSWORD` secrets (and `ANKIWEB_ADDON_ID` variable) are configured.
+
+To cut a release locally:
+
+```bash
+python3 scripts/bump_version.py 1.7.1   # or --patch / --minor / --major
+git tag v1.7.1
+git push origin v1.7.1
+```
 
 ## Credits & Acknowledgements
 A lot of people came together, one way or the other, to get this add-on to where it is today.
@@ -417,7 +451,7 @@ Huge thanks to everyone who made it happen:
 
 
 ## License
-[MIT](https://github.com/yomidevs/local-audio-yomichan/blob/master/LICENSE)
+[MIT](https://github.com/SomeonesGon/local-audio-yomichan-remote/blob/master/LICENSE)
 
 
 ## Other
@@ -428,7 +462,7 @@ Huge thanks to everyone who made it happen:
 
     > The files for now only includes audio files with an exact 1:1 mapping of a dictionary/Marv's JPDB frequency list term to the name of the file the user uploaded. Just because you don't get audio for an user it does not mean the user has no audio on Forvo. Just because you get audio it does not mean it actually matches the current word/reading. It is also not uncommon that people pronounce multiple readings in the same file.
 
-    The full quote can be found at the bottom of [the legacy instructions](https://github.com/yomidevs/local-audio-yomichan/tree/old), under "Original Message for v09".
+    The full quote can be found at the bottom of [the legacy instructions](https://github.com/SomeonesGon/local-audio-yomichan-remote/tree/old), under "Original Message for v09".
 
 </details>
 
@@ -450,7 +484,7 @@ Huge thanks to everyone who made it happen:
 
     To transfer from the deprecated addon to this addon, do the following:
     - Disable the old addon
-    - Download the new add-on (`1045800357`)
+    - Download the new add-on (`LocalAudioYomichanRemote`)
     - Move the `user_files` folder from the old add-on's folder (likely `955441350`) to the new add-on's folder. Do not copy any other files from the old add-on
     - Restart Anki
 
@@ -478,7 +512,7 @@ Huge thanks to everyone who made it happen:
     1. Ensure the add-on is updated (`Tools` →  `Add-ons` →  `Check for Updates`)
     2. Navigate to this add-on folder:
         * Within the same Add-ons window, select the add-on (`Local Audio Server for Yomichan`).
-        * Click `View files` to the right. Your file explorer should now be under `Anki2/addons21/1045800357`.
+        * Click `View files` to the right. Your file explorer should now be under `Anki2/addons21/LocalAudioYomichanRemote`.
     3. Move the `user_files` folder somewhere findable (i.e. your desktop).
         This will serve as a backup in case anything fails.
     4. Download the desired audio from [step 1 of the standard instructions](#steps), extract the archive, and move the extracted `user_files` into the add-on folder.
@@ -491,7 +525,7 @@ Huge thanks to everyone who made it happen:
         change the URL in the future. However, please note that the **default source order has changed**
         to `nhk16,shinmeikai8,forvo,jpod`, to optimize for Japanese correctness over literal audio quality.
         If you want to change the order the sources (i.e. to restore the previous default order), see
-        [here](https://github.com/yomidevs/local-audio-yomichan#configuring-sources).
+        [here](https://github.com/SomeonesGon/local-audio-yomichan-remote#configuring-sources).
     7. If you are using AnkiConnectAndroid, make sure to update the app, [regenerate the Android database and send it to your device](https://github.com/KamWithK/AnkiconnectAndroid#additional-instructions-local-audio).
         Don't forget to update the URL in Yomitan.
     8. Enjoy your new audio!

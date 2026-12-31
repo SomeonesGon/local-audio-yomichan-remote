@@ -1,4 +1,4 @@
-# if the name isn't plugin, it's likely LocalAudioDev or 1045800357
+# if the name isn't plugin, it's likely LocalAudioYomichanRemote (or LocalAudioDev for the original add-on)
 # (meaning it was ran by Anki!)
 # This if statement prevents the functions from automatically running
 # and essentially starting the server again

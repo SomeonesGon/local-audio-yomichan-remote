@@ -1,4 +1,10 @@
 {
-  "package": "LocalAudioDev",
-  "name": "Local Audio Server for Yomichan"
+  "package": "LocalAudioYomichanRemote",
+  "name": "Local Audio Server for Yomichan (Remote)",
+  "conflicts": [
+    "LocalAudioDev"
+  ],
+  "mod": 1798695084,
+  "human_version": "1.7.0",
+  "homepage": "https://github.com/SomeonesGon/local-audio-yomichan-remote"
 }

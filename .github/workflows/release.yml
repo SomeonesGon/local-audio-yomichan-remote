@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (without leading v)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Bump version
+        run: python3 scripts/bump_version.py "${{ steps.version.outputs.version }}"
+
+      - name: Build add-on
+        run: ./package.sh
+
+      - name: Prepare release asset
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          cp dist/localaudio.ankiaddon "dist/local-audio-yomichan-remote-${VERSION}.ankiaddon"
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/local-audio-yomichan-remote-${{ steps.version.outputs.version }}.ankiaddon" --clobber
+          else
+            gh release create "$TAG" \
+              "dist/local-audio-yomichan-remote-${{ steps.version.outputs.version }}.ankiaddon" \
+              --title "v${{ steps.version.outputs.version }}" \
+              --notes "Release v${{ steps.version.outputs.version }}. See CHANGELOG.md for details."
+          fi
+
+      - name: Upload to AnkiWeb (optional)
+        if: ${{ secrets.ANKIWEB_PASSWORD != '' }}
+        uses: danny900714/upload-anki-addon@v1
+        with:
+          username: ${{ secrets.ANKIWEB_USERNAME }}
+          password: ${{ secrets.ANKIWEB_PASSWORD }}
+          addon-id: ${{ vars.ANKIWEB_ADDON_ID }}
+          title: "Local Audio Server for Yomichan (Remote)"
+          support-page: "https://github.com/SomeonesGon/local-audio-yomichan-remote"
+          tags: "audio yomitan remote"
+          branches: "2.1.1-25.09.4+"
+          addon-files: "dist/local-audio-yomichan-remote-${{ steps.version.outputs.version }}.ankiaddon"
+          description-file: "README.md"

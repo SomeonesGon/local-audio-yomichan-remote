@@ -1,3 +1,10 @@
+## v1.7.0-remote (modified version)
+- Modified version of local-audio-yomichan with remote access support
+- Server binds to 0.0.0.0
+- Audio file URLs use the request host so remote devices get working URLs
+- Added GitHub Actions to build and publish the add-on with automatic versioning
+- Renamed add-on package to avoid conflicts with the original add-on
+
 ## v1.7.0
 - Reading parameter is now optional (within the URL)
 - Made it possible to visit http://localhost:5050 for debugging purposes
