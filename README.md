@@ -422,7 +422,7 @@ files are at the archive root, `manifest.json` is included, and `__pycache__` fo
     2. Commits the bump with `[skip ci]`, creates a `vX.Y.Z` tag, and pushes both.
     3. Builds the add-on.
     4. Creates (or updates) a GitHub release with the `.ankiaddon` attached, so users can download and import it.
-    5. Optionally uploads the add-on to AnkiWeb when the `ANKIWEB_USERNAME`/`ANKIWEB_PASSWORD` secrets (and `ANKIWEB_ADDON_ID` variable) are configured.
+    Uploading to AnkiWeb is done manually from the built `.ankiaddon` file.
 
 You can also run the `Release` workflow manually from the Actions tab and provide a version.
 

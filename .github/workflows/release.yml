@@ -80,16 +80,3 @@ jobs:
               --notes "Release $TAG. See CHANGELOG.md for details."
           fi
 
-      - name: Upload to AnkiWeb (optional)
-        if: ${{ secrets.ANKIWEB_PASSWORD != '' }}
-        uses: danny900714/upload-anki-addon@v1
-        with:
-          username: ${{ secrets.ANKIWEB_USERNAME }}
-          password: ${{ secrets.ANKIWEB_PASSWORD }}
-          addon-id: ${{ vars.ANKIWEB_ADDON_ID }}
-          title: "Local Audio Server for Yomichan (Remote)"
-          support-page: "https://github.com/SomeonesGon/local-audio-yomichan-remote"
-          tags: "audio yomitan remote"
-          branches: "2.1.1-25.09.4+"
-          addon-files: "dist/local-audio-yomichan-remote-${{ steps.version.outputs.version }}.ankiaddon"
-          description-file: "README.md"
