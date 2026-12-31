@@ -2,38 +2,63 @@ name: Release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [master, main]
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to release (without leading v)"
-        required: true
+        description: "Version to release (without leading v). Leave empty to bump the patch version."
+        required: false
         type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    # Skip commits created by this workflow to avoid loops.
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Resolve version
         id: version
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.version }}" ]; then
             VERSION="${{ inputs.version }}"
+            VERSION="${VERSION#v}"
+            python3 scripts/bump_version.py "$VERSION"
           else
-            VERSION="${GITHUB_REF_NAME#v}"
+            python3 scripts/bump_version.py --patch
+            VERSION="$(cat plugin/version.txt)"
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Bump version
-        run: python3 scripts/bump_version.py "${{ steps.version.outputs.version }}"
+      - name: Commit version bump and tag
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.version.outputs.version }}"
+          TAG="${{ steps.version.outputs.tag }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add plugin/version.txt plugin/manifest.json
+          if git diff --cached --quiet; then
+            echo "No version changes to commit"
+          else
+            git commit -m "chore: release $TAG [skip ci]"
+          fi
+          git tag -f "$TAG"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin "$TAG" --force
 
       - name: Build add-on
         run: ./package.sh
@@ -48,13 +73,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ steps.version.outputs.tag }}"
+          ASSET="dist/local-audio-yomichan-remote-${{ steps.version.outputs.version }}.ankiaddon"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "dist/local-audio-yomichan-remote-${{ steps.version.outputs.version }}.ankiaddon" --clobber
+            gh release upload "$TAG" "$ASSET" --clobber
           else
-            gh release create "$TAG" \
-              "dist/local-audio-yomichan-remote-${{ steps.version.outputs.version }}.ankiaddon" \
-              --title "v${{ steps.version.outputs.version }}" \
-              --notes "Release v${{ steps.version.outputs.version }}. See CHANGELOG.md for details."
+            gh release create "$TAG" "$ASSET" \
+              --title "$TAG" \
+              --notes "Release $TAG. See CHANGELOG.md for details."
           fi
 
       - name: Upload to AnkiWeb (optional)

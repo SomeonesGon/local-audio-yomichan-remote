@@ -417,18 +417,22 @@ The produced archive follows the [Anki add-on sharing](https://docs.ankiweb.net/
 files are at the archive root, `manifest.json` is included, and `__pycache__` folders are excluded.
 
 - On every push or pull request, the `Build` workflow compiles `dist/localaudio.ankiaddon` and uploads it as an artifact.
-- On a pushed tag like `v1.7.1` (or a manual `Release` workflow run with a version), the `Release` workflow:
-    1. Bumps `plugin/version.txt` and the `human_version`/`mod` fields in `plugin/manifest.json`.
-    2. Builds the add-on.
-    3. Creates (or updates) a GitHub release with the `.ankiaddon` attached, so users can download and import it.
-    4. Optionally uploads the add-on to AnkiWeb when the `ANKIWEB_USERNAME`/`ANKIWEB_PASSWORD` secrets (and `ANKIWEB_ADDON_ID` variable) are configured.
+- On every push to `master`/`main`, the `Release` workflow automatically:
+    1. Bumps the patch version in `plugin/version.txt` and the `human_version`/`mod` fields in `plugin/manifest.json`.
+    2. Commits the bump with `[skip ci]`, creates a `vX.Y.Z` tag, and pushes both.
+    3. Builds the add-on.
+    4. Creates (or updates) a GitHub release with the `.ankiaddon` attached, so users can download and import it.
+    5. Optionally uploads the add-on to AnkiWeb when the `ANKIWEB_USERNAME`/`ANKIWEB_PASSWORD` secrets (and `ANKIWEB_ADDON_ID` variable) are configured.
+
+You can also run the `Release` workflow manually from the Actions tab and provide a version.
 
 To cut a release locally:
 
 ```bash
 python3 scripts/bump_version.py 1.7.1   # or --patch / --minor / --major
-git tag v1.7.1
-git push origin v1.7.1
+git add plugin/version.txt plugin/manifest.json
+git commit -m "chore: release v1.7.1"
+git push origin master
 ```
 
 ## Credits & Acknowledgements
