@@ -226,7 +226,7 @@ class LocalAudioHandler(http.server.SimpleHTTPRequestHandler):
         return
 
 
-def run_server(port: int = PORT):
+def run_server(port: int = PORT) -> bool:
     if isinstance(port, bool) or not isinstance(port, int):
         raise TypeError("The local audio server port must be an integer")
     if not 1 <= port <= 65535:
@@ -242,7 +242,8 @@ def run_server(port: int = PORT):
             "or another process already using this port? Disable the other add-on or "
             "change 'port' in the add-on config, then restart Anki."
         )
-        return
+        return False
     server_thread = threading.Thread(target=httpd.serve_forever)
     server_thread.daemon = True
     server_thread.start()
+    return True
