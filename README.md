@@ -8,7 +8,7 @@
 > so Yomitan on other devices (phone, tablet, another PC) can fetch audio from the machine running the server.
 > Repository: [SomeonesGon/local-audio-yomichan-remote](https://github.com/SomeonesGon/local-audio-yomichan-remote)
 
-This [Anki add-on](https://github.com/SomeonesGon/local-audio-yomichan-remote/releases)
+This [Anki add-on](https://ankiweb.net/shared/info/1821997885) (AnkiWeb code: `1821997885`)
 runs a local server that Yomitan fetches audio files from,
 using a database containing over 250,000 unique expressions.
 With this setup, you are able to create Anki cards nearly instantaneously,
@@ -127,8 +127,7 @@ There is currently no way of using this on AnkiMobile (iOS).
       [Releases page](https://github.com/SomeonesGon/local-audio-yomichan-remote/releases),
       then in Anki navigate to `Tools` → `Add-ons` → `Install from file...` and select the downloaded file.
 
-    * **From AnkiWeb:** if this modified version is published there, use `Tools` → `Add-ons` → `Get Add-ons...`
-      with the published add-on code.
+    * **From AnkiWeb:** use `Tools` → `Add-ons` → `Get Add-ons...` and enter code `1821997885`.
 
     * **From source:** see [Install from Source](#install-from-source).
 
